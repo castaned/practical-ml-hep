@@ -1,98 +1,92 @@
-# Proyectos de servicio social
+# Servicio social · Del NanoAOD al modelo de IA
 
-Estos proyectos permiten mejorar el framework y el curso durante **un semestre de aproximadamente 16 semanas (4 meses)**. Cada estudiante o pareja elige **un proyecto** y acuerda su alcance con el responsable académico. La tabla registra el estado compartido; las casillas de cada proyecto muestran sus entregas mensuales.
+**¿Cómo harías más sencillo el análisis de CMS para alguien que abre un NanoAOD por primera vez?** Elige un paso del [procesamiento](cms-procesamiento.md) o del [entrenamiento](cms-autoencoder.md) y desarrolla una herramienta que otro estudiante pueda usar en JupyterLab.
 
-## Seguimiento
+**NanoAOD → selección de eventos → ROOT → HDF5 → autoencoder → interpretación**
 
-| Proyecto | Resultado esperado | Responsable | Estado | Evidencia |
+Por ejemplo, al abrir una muestra de WZ podrías ver los leptones de un evento, identificar el par candidato a Z y comprobar si pasó la selección. Después de entrenar, podrías volver al mismo evento para entender qué variables contribuyeron más al error de reconstrucción.
+
+## Ideas de módulos
+
+Son ejemplos abiertos. Puedes proponer otro módulo o combinar funciones si el alcance cabe en **cuatro meses**. Cada fila se despliega para consultar las entregas propuestas.
+
+??? example "SS-01 · Explorador de NanoAOD"
+    Elige una muestra y abre un evento sin tener que conocer los nombres de todas las ramas ROOT.
+
+    - **Mes 1** · Lee una muestra pequeña.
+    - **Mes 2** · Añade un buscador de variables y unidades.
+    - **Mes 3** · Muestra las colecciones de cada evento.
+    - **Mes 4** · Localiza un evento por corrida, bloque de luminosidad y número de evento.
+
+??? example "SS-02 · Visor de eventos"
+    Dibuja electrones, muones y jets en el plano η–φ. En una vista transversal muestra el momento faltante como una flecha.
+
+    - **Mes 1** · Extrae las coordenadas y los momentos.
+    - **Mes 2** · Añade controles para avanzar y retroceder entre eventos.
+    - **Mes 3** · Resalta el par candidato a Z y el leptón asociado a W según el filtro.
+    - **Mes 4** · Comprueba las posiciones y los candidatos contra el archivo original y la selección.
+
+??? example "SS-03 · Selección paso a paso"
+    Sigue un evento a través de `filterNanoAOD.py` y descubre en qué corte se acepta o se descarta.
+
+    - **Mes 1** · Identifica los cortes reales del filtro.
+    - **Mes 2** · Registra los conteos después de cada corte.
+    - **Mes 3** · Conecta cada etapa con ejemplos de eventos aceptados y rechazados.
+    - **Mes 4** · Reproduce el conteo final del filtro en una muestra piloto.
+
+??? example "SS-04 · Monitor de procesamiento"
+    Consulta en un panel qué archivos terminaron la selección y la conversión, cuáles fallaron y dónde consultar el error.
+
+    - **Mes 1** · Relaciona archivos, tareas de Slurm y `CMS_TAG`.
+    - **Mes 2** · Muestra pendientes, activos y terminados por proceso.
+    - **Mes 3** · Enlaza registros y comprueba las salidas ROOT y HDF5.
+    - **Mes 4** · Simula una tarea fallida y localiza el archivo pendiente sin repetir el lote.
+
+??? example "SS-05 · Control visual de HDF5"
+    Antes de entrenar, compara distribuciones y detecta archivos vacíos, variables ausentes o eventos sin un canal válido.
+
+    - **Mes 1** · Define las comprobaciones por proceso.
+    - **Mes 2** · Grafica variables como M3l y MET.
+    - **Mes 3** · Permite ir de una alerta al archivo y la fila afectados.
+    - **Mes 4** · Detecta un evento sin canal y otro con varios canales en datos de prueba.
+
+??? example "SS-06 · Panel del autoencoder"
+    Configura una corrida desde JupyterLab y observa la evolución del entrenamiento.
+
+    - **Mes 1** · Carga el YAML y verifica las rutas de entrada.
+    - **Mes 2** · Añade controles para las épocas y la dimensión latente con vista previa de cambios.
+    - **Mes 3** · Grafica las pérdidas de entrenamiento y validación mientras avanza el trabajo.
+    - **Mes 4** · Recupera una corrida al reabrir el panel e identifica la mejor época de validación.
+
+??? example "SS-07 · Inspector de anomalías"
+    Mueve el umbral de reconstrucción, compara WZ con W′ y selecciona un punto para explorar el evento.
+
+    - **Mes 1** · Recupera las entradas escaladas y sus reconstrucciones.
+    - **Mes 2** · Grafica el error por evento y las fracciones seleccionadas.
+    - **Mes 3** · Desglosa el error por variable y enlaza con el visor si existe la correspondencia.
+    - **Mes 4** · Verifica el MSE y los conteos seleccionados contra el programa original.
+
+??? example "SS-08 · Asistente con IA"
+    Pregunta por qué falló una etapa o qué representa una variable. El asistente consulta la guía y los registros de la corrida.
+
+    - **Mes 1** · Reúne preguntas frecuentes y errores reproducibles.
+    - **Mes 2** · Recupera el párrafo o registro relevante.
+    - **Mes 3** · Genera una explicación con la fuente y propone una comprobación.
+    - **Mes 4** · Prueba etiquetas distintas, archivos faltantes y consultas sin evidencia. Verifica que reconozca cuándo faltan datos.
+
+## Cómo conectar los módulos
+
+Usa la misma etiqueta `CMS_TAG` en todo el recorrido. Para seguir un evento entre archivos, conserva la muestra, el archivo de origen y sus identificadores. Si se pierde esa relación, indica que el evento original no está disponible. El número de fila puede cambiar al filtrar.
+
+La IA también puede formar parte de cualquier módulo. Por ejemplo, si el entrenamiento busca HDF5 en otra carpeta, el monitor puede comparar las rutas del YAML con los archivos disponibles y pedirle a la IA que explique la diferencia. Muestra las rutas junto a la explicación para que el estudiante pueda comprobarla.
+
+## Seguimiento de 16 semanas
+
+Cada estudiante o pareja acuerda una demostración final con el asesor. Cada semana [actualiza la bitácora en GitHub](https://github.com/castaned/practical-ml-hep/edit/main/docs/servicio-social.md) agregando una fila. Conserva las anteriores para ver el historial. Cada dos semanas revisen juntos una función y registren qué falta para completar el hito mensual.
+
+| Semana | Módulo y responsable | Avance demostrado | Evidencia | Bloqueo o siguiente paso |
 | --- | --- | --- | --- | --- |
-| [SS-01 · Entorno central](#ss-01-entorno-central-del-curso) | Recetas y pruebas para la instalación administrada | Por asignar | Por iniciar | — |
-| [SS-02 · Configuraciones](#ss-02-validacion-de-configuraciones) | Validación de YAML antes de enviar trabajos | Por asignar | Por iniciar | — |
-| [SS-03 · Datos CMS](#ss-03-calidad-de-datos-cms) | Reporte de calidad NanoAOD → HDF5 | Por asignar | Por iniciar | — |
-| [SS-04 · Trabajos Slurm](#ss-04-seguimiento-de-trabajos-slurm) | Estado y errores claros por tarea | Por asignar | Por iniciar | — |
-| [SS-05 · Resultados](#ss-05-procedencia-y-comparacion-de-resultados) | Comparación reproducible de corridas | Por asignar | Por iniciar | — |
-| [SS-06 · Pruebas](#ss-06-pruebas-del-framework-y-del-curso) | Pruebas automáticas del flujo del curso | Por asignar | Por iniciar | — |
-| [SS-07 · Experiencia de uso](#ss-07-usabilidad-y-accesibilidad) | Instrucciones y controles accesibles | Por asignar | Por iniciar | — |
+| — | Por asignar | — | — | — |
 
-**Cómo actualizar esta página:** al asignar un proyecto, anotar responsable y fecha de inicio. Cada semana, añadir a la columna «Evidencia» un enlace al *commit*, solicitud de cambios (*pull request*) o reporte; actualizar el estado a **En curso**, **En revisión**, **Bloqueado** o **Terminado**. En cada revisión quincenal, marcar los hitos completados. Una tarea termina cuando cumple el criterio de aceptación y su trabajo está integrado o documentado.
+En la semana 16, otro estudiante debe poder ejecutar el módulo con una muestra pequeña siguiendo la guía entregada. Incluye el código, una prueba contra el [framework de CMS](https://github.com/castaned/ML-integration-CMSSW/tree/opendata_dev) y una demostración del paso que ahora resulta más sencillo.
 
-La evidencia técnica se conserva en [ML-integration-CMSSW](https://github.com/castaned/ML-integration-CMSSW/tree/opendata_dev); los cambios de la página, en [practical-ml-hep](https://github.com/castaned/practical-ml-hep). La tabla es el registro común mientras se habilita la creación de incidencias del repositorio.
-
-## SS-01 · Entorno central del curso
-
-**Meta:** preparar para los administradores del clúster una instalación compartida. La instalación central y sus permisos corresponden a los administradores, no a los estudiantes.
-
-Se requieren tres perfiles compatibles con el hardware y el software actual: **ATLAS GPU** (PyTorch con ROCm), **CMS** (ROOT 6.24.08, PyTables y herramientas NanoAOD) y **taller de ROOT** (ROOT 6.40 y PyTorch CPU). Deben estar disponibles en JupyterLab y en trabajos Slurm; los resultados siguen en carpetas personales. La página del curso cambiará a estas rutas solo después de validarlas en Yuca.
-
-- [ ] Mes 1: inventario de dependencias y acuerdo de rutas con administradores.
-- [ ] Mes 2: recetas versionadas y pruebas de importación de los tres perfiles.
-- [ ] Mes 3: prueba de kernels Jupyter y trabajos CPU/GPU; registrar incidencias.
-- [ ] Mes 4: instrucciones de instalación, actualización, reversión y migración del curso.
-
-**Aceptación:** pruebas reproducibles de los tres perfiles, acceso de lectura para estudiantes y autorización técnica de los administradores.
-
-## SS-02 · Validación de configuraciones
-
-**Meta:** detectar errores de YAML y rutas antes de enviar trabajos ATLAS o CMS.
-
-- [ ] Mes 1: reunir YAML y errores frecuentes.
-- [ ] Mes 2: crear un validador con mensajes claros y comprobación sin envío.
-- [ ] Mes 3: integrarlo en la preparación de corridas y probar etiquetas repetidas.
-- [ ] Mes 4: documentar ejemplos y probarlos con estudiantes.
-
-**Aceptación:** detecta campos faltantes, tipos incorrectos, rutas inexistentes y carpetas ocupadas sin modificar el YAML original.
-
-## SS-03 · Calidad de datos CMS
-
-**Meta:** verificar el paso de NanoAOD seleccionados a HDF5 antes del entrenamiento.
-
-- [ ] Mes 1: definir conteos y variables mínimas por proceso y canal.
-- [ ] Mes 2: generar reporte de archivos, eventos y valores ausentes.
-- [ ] Mes 3: detectar archivos vacíos y eventos sin un único canal válido.
-- [ ] Mes 4: validar con una muestra piloto y documentar cómo recuperar fallas.
-
-**Aceptación:** reporte por DYJets, WZ, ZZ y Wprime, con pruebas sobre datos pequeños y una indicación precisa del archivo problemático.
-
-## SS-04 · Seguimiento de trabajos Slurm
-
-**Meta:** mostrar claramente el estado de procesamiento, conversión y entrenamiento.
-
-- [ ] Mes 1: documentar identificadores, estados y registros actuales.
-- [ ] Mes 2: resumir `squeue` y `sacct` por corrida y etapa.
-- [ ] Mes 3: mostrar rutas de registros y acciones ante fallas habituales.
-- [ ] Mes 4: probar trabajos completos, fallidos y cancelados.
-
-**Aceptación:** distingue cada tarea de un *array* y solo informa éxito cuando todas muestran `COMPLETED` y `0:0`.
-
-## SS-05 · Procedencia y comparación de resultados
-
-**Meta:** permitir comparaciones reproducibles de ATLAS y CMS.
-
-- [ ] Mes 1: definir metadatos: configuración, versión de código, entorno, semilla y datos.
-- [ ] Mes 2: guardar un manifiesto por corrida sin sobrescribir resultados.
-- [ ] Mes 3: crear tabla comparativa de métricas y gráficas principales.
-- [ ] Mes 4: verificar con corridas reales y documentar límites de interpretación.
-
-**Aceptación:** cada resultado queda vinculado a su configuración y código; la comparación distingue métricas de entrenamiento y evaluación.
-
-## SS-06 · Pruebas del framework y del curso
-
-**Meta:** descubrir errores antes de que los encuentren los estudiantes.
-
-- [ ] Mes 1: identificar los recorridos esenciales de ATLAS, CMS y ROOT.
-- [ ] Mes 2: crear pruebas rápidas con datos pequeños y construcción estricta de la página.
-- [ ] Mes 3: comprobar comandos y que cada botón copie su bloque correspondiente.
-- [ ] Mes 4: ensayar el curso completo y entregar un reporte de regresión.
-
-**Aceptación:** las pruebas son reproducibles y cada fallo indica el archivo y paso afectado.
-
-## SS-07 · Usabilidad y accesibilidad
-
-**Meta:** facilitar el uso del curso desde JupyterLab y distintos tamaños de pantalla.
-
-- [ ] Mes 1: observar dónde se detienen o confunden estudiantes.
-- [ ] Mes 2: proponer cambios concretos en instrucciones, tablas y gráficas.
-- [ ] Mes 3: implementar navegación por teclado, contraste y textos alternativos.
-- [ ] Mes 4: repetir la prueba con usuarios y comparar resultados.
-
-**Aceptación:** las tareas principales se completan sin ayuda; los controles funcionan con teclado y las gráficas tienen descripciones útiles.
