@@ -1,4 +1,4 @@
-# Desarrollo de una plataforma web educativa para el análisis de datos científicos mediante inteligencia artificial y cómputo de alto rendimiento
+﻿# Desarrollo de una plataforma web educativa para el análisis de datos científicos mediante inteligencia artificial y cómputo de alto rendimiento
 
 **Propuesta de servicio social para tres estudiantes de la Licenciatura en Ciencias de la Computación.** La plataforma está dirigida a estudiantes de licenciatura y posgrado que estudien física de partículas y tengan acceso autorizado al clúster Yuca, aunque no hayan participado en el taller original.
 
@@ -16,17 +16,9 @@ La [Licenciatura en Ciencias de la Computación](https://cc.unison.mx/servicio-s
 
 Las semanas de los módulos se cuentan desde el inicio del desarrollo. Distribuye las horas según el calendario autorizado y extiende el cierre si hace falta para completar las 480 horas.
 
-## Tres entregas por participante
+## Tres líneas de trabajo
 
-| Responsable | Explorador | Procesamiento | Laboratorio de IA |
-| --- | --- | --- | --- |
-| A · Interfaces | Visor de partículas | Panel de progreso | Comparador de modelos |
-| B · Sistemas | Índice de eventos | Ejecución paralela en Slurm | Entrenamiento y registro de métricas |
-| C · Análisis y divulgación | Muestra didáctica | Reporte de calidad | Explicación interactiva de anomalías |
-
-Ambos imparten el taller. Evalúen cuántas personas logran explorar un evento e interpretar una gráfica sin ayuda antes y después del taller.
-
- El [framework de CMS en Python](https://github.com/castaned/ML-integration-CMSSW/tree/opendata_dev) procesa datos en Yuca. La interfaz en GitHub Pages permite explorar eventos, preparar entrenamientos y analizar resultados.
+Cada estudiante se responsabiliza de una línea y entrega tres productos. Los módulos se integran en esta página. El equipo conserva los identificadores de muestra, evento y ejecución para consultar los datos que originaron cada resultado.
 
 ## Cómo conectar la página con el clúster
 
@@ -42,38 +34,35 @@ Ambos imparten el taller. Evalúen cuántas personas logran explorar un evento e
 
 [ACARUS](https://acarus.unison.mx/software/) ofrece JupyterLab mediante Open OnDemand. Durante el primer mes consulta si admite aplicaciones web propias, acceso autenticado y envío de trabajos desde la sesión. Si ACARUS habilita esa vía, conecta la interfaz a una API de FastAPI dentro de la sesión autorizada para enviar trabajos y consultar el progreso en vivo. Las tres entregas se pueden completar con la ruta base.
 
-## 1. Explorador gráfico de eventos { #p1 }
+## 1. Visualización de eventos con herramientas existentes { #p1 }
 
-**¿Cómo se ve una colisión y qué partículas pasaron la selección?**
+**1. Comparar visores** · Evaluar iSpy WebGL para eventos CMS y JSROOT para objetos ROOT. Comparar formatos, licencias, integración web y datos que faltan en NanoAOD. Verificar si es viable generar el formato .ig de iSpy antes de elegirlo.
 
-- **Semanas 1–2** · Envía con Slurm un trabajo de indexación de una muestra WZ en Yuca con Python y ROOT. Exporta una muestra pequeña de eventos indexados a JSON. Pagina los resultados en el navegador. Conserva muestra, archivo, corrida, bloque de luminosidad e identificador del evento.
-- **Semanas 3–4** · Construye una tabla con búsqueda y filtros. Al elegir una fila, dibuja electrones, muones y jets en el plano η–φ. Al pasar el cursor, muestra el momento transversal. Añade una vista transversal con una flecha para el momento faltante.
-- **Semana 5** · Resalta los candidatos a Z y W según [la selección de CMS](cms-procesamiento.md). Muestra qué ocurre si la búsqueda no devuelve eventos o el JSON está incompleto.
+**2. Exportar eventos** · Seleccionar en Yuca uno o varios eventos por muestra, archivo, corrida, bloque de luminosidad y evento. Descargar un archivo ligero con partículas, momentos, cargas, unidades y momento transversal faltante.
 
-**Demostración** · Busca un evento aceptado y otro descartado. Comprueba los valores de la gráfica contra el NanoAOD y señala el corte que explica la diferencia.
+**3. Publicar una demostración** · Abrir la selección en la página o enlazar un visor compatible. Si faltan datos para una vista del detector, usar una gráfica de pseudorrapidez y ángulo azimutal. Verificar dos eventos contra el original y permitir descargar la selección.
 
-## 2. Procesamiento paralelo con Slurm y reportes { #p2 }
+[Formatos de iSpy](https://github.com/cms-outreach/ispy-analyzers) · [Ejemplos de JSROOT](https://root.cern/js/)
 
-**¿Qué archivos están listos para entrenar y qué contienen?**
+## 2. Procesamiento paralelo y reporte de resultados { #p2 }
 
-- **Semanas 6–7** · Desde JupyterLab, ejecuta la selección NanoAOD como un array en nodos CPU de Yuca. Verifica las salidas y lanza un segundo array para convertir los ROOT seleccionados a HDF5. Guarda la etiqueta `CMS_TAG`, los identificadores de Slurm y las rutas de entrada y salida. Consulta `squeue` y `sacct` desde Python y exporta el estado por tarea con una marca de tiempo.
-- **Semanas 8–9** · Diseña una pantalla con progreso por etapa, filtros por estado y detalle de errores. Comprueba los HDF5 y grafica conteos, masa trileptónica y momento transversal faltante por proceso.
-- **Semana 10** · Genera un reporte HTML descargable con la configuración, los filtros aplicados, las gráficas y los archivos pendientes. Permite exportar la tabla en CSV.
+**1. Medir el paralelismo** · Procesar ocho archivos en Yuca con Slurm, primero en serie y luego con hasta cuatro tareas simultáneas. Conservar recursos por tarea y registrar esperas, duración, estado, código de salida y conteos por archivo.
 
-**Experimento de paralelismo** · Procesa los mismos ocho archivos con una tarea activa a la vez y luego con hasta cuatro simultáneas, según la cuota disponible. Mantén los mismos recursos por tarea y usa carpetas distintas. Muestra en un diagrama de tiempo cuándo comenzó y terminó cada tarea. Compara el tiempo desde la primera tarea iniciada hasta la última terminada, registra aparte la espera inicial y calcula la aceleración dividiendo el tiempo secuencial entre el paralelo. Comprueba que coincidan los conteos por archivo.
+**2. Visualizar el procesamiento** · Mostrar en la web una línea de tiempo por tarea, eventos antes y después de la selección e histogramas de masa trileptónica y momento transversal faltante por proceso. Identificar archivos vacíos y fallos de conversión.
 
-**Demostración** · Abre una corrida con un archivo faltante en una copia de prueba. Localiza la tarea desde el panel y comprueba que el reporte y el CSV coincidan con la selección de pantalla.
+**3. Generar el informe** · Exportar HTML y CSV con la configuración, archivos previstos y procesados, fallos y acciones recomendadas. Comparar conteos y dividir el tiempo en serie entre el paralelo para medir la aceleración. Señalar resultados parciales si faltan tareas.
 
-## 3. Laboratorio web de redes neuronales { #p3 }
+## 3. MLOps y optimización de redes neuronales { #p3 }
 
-**¿Cómo cambia la detección de anomalías al modificar el autoencoder?**
+**1. Registrar experimentos** · Evaluar MLflow Tracking o un registro JSON por ejecución en Yuca. Guardar identificador, versión del código, datos, partición, semilla, hiperparámetros, curvas de pérdida, duración y referencia al modelo.
 
-- **Semanas 11–12** · Diseña un formulario para elegir datos, épocas y dimensión latente. Valida los valores en Python y muestra los cambios frente al [benchmark](cms-autoencoder.md). Descarga el YAML y úsalo en JupyterLab para enviar el trabajo a Slurm.
-- **Semanas 13–14** · Envía dos entrenamientos independientes a Slurm en Yuca cambiando solo la dimensión latente. Muestra en el panel el identificador, estado, nodo asignado y duración de cada trabajo. Conserva la semilla y los datos. Reserva W′ para evaluación. Exporta el historial por época y reconstruye las curvas al cargarlo en la página.
-- **Semana 15** · Compara tiempo, pérdida de validación y AUC. Añade un control de umbral que actualice la fracción seleccionada de WZ y W′. Al pulsar un punto, muestra cuánto aporta cada variable al error de reconstrucción.
-- **Semana 16** · Conecta el punto seleccionado con el visor del primer proyecto y exporta la comparación con el generador de reportes del segundo. Usa los identificadores originales para enlazar los eventos.
+**2. Comparar en la web** · Consolidar las corridas en un catálogo JSON. Cargarlo en la página del curso para filtrar experimentos, superponer curvas y graficar pérdida de validación frente a tiempo. Distinguir fallos y separar particiones incompatibles.
 
-**Demostración** · Un compañero configura una corrida desde el navegador, consulta su avance y explora una anomalía de una corrida terminada. Debe poder abrir el evento original y descargar el reporte.
+**3. Optimizar y verificar** · Probar dos tasas de aprendizaje y dos dimensiones latentes con la misma partición. Repetir con tres semillas y elegir el menor error medio de validación del Modelo Estándar. Mostrar dispersión y coste. Reservar prueba y W′ para la evaluación final de la configuración elegida.
+
+[Documentación de MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/)
+
+**Ejemplo de uso** · Si dos configuraciones tienen pérdidas similares, consulta la variabilidad entre semillas y el tiempo de entrenamiento antes de proponer la siguiente prueba. Reproduce la configuración elegida desde su registro.
 
 ## Seguimiento individual
 
