@@ -1,6 +1,30 @@
 # Servicio social · Aplicaciones web y cómputo paralelo en Yuca
 
-Cada estudiante desarrolla **tres módulos de una aplicación web en 16 semanas**. El [framework de CMS en Python](https://github.com/castaned/ML-integration-CMSSW/tree/opendata_dev) procesa datos en Yuca. La interfaz en GitHub Pages permite explorar eventos, preparar entrenamientos y analizar resultados.
+**Propuesta de servicio social para dos o tres estudiantes de la Licenciatura en Ciencias de la Computación.** El proyecto busca facilitar el acceso de estudiantes y docentes al análisis científico mediante una aplicación abierta, ejemplos pequeños que funcionen sin cuenta en Yuca y talleres prácticos.
+
+La [Licenciatura en Ciencias de la Computación](https://cc.unison.mx/servicio-social/) indica 480 horas por persona en un periodo de seis meses a dos años. Esta propuesta está sujeta al registro y aprobación institucional.
+
+## Plan individual de seis meses
+
+| Etapa | Horas por estudiante | Producto |
+| --- | --- | --- |
+| Mes 1 | 80 | Diagnóstico con docentes y estudiantes, prototipo y prueba en Yuca |
+| Meses 2–5 | 320 | Tres entregas durante 16 semanas de desarrollo |
+| Mes 6 | 80 | Taller piloto, evaluación, ajustes, guía e informe individual |
+
+Las semanas de los módulos se cuentan desde el inicio del desarrollo. Distribuye las horas según el calendario autorizado y extiende el cierre si hace falta para completar las 480 horas.
+
+## Tres entregas por participante
+
+| Responsable | Explorador | Procesamiento | Laboratorio de IA |
+| --- | --- | --- | --- |
+| A · Interfaces | Visor de partículas | Panel de progreso | Comparador de modelos |
+| B · Sistemas | Índice de eventos | Ejecución paralela en Slurm | Entrenamiento y registro de métricas |
+| C · Análisis y divulgación | Muestra didáctica | Reporte de calidad | Explicación interactiva de anomalías |
+
+Con dos participantes, A integra la muestra y la explicación de anomalías en las vistas y B genera el reporte de calidad. Ambos imparten el taller. Evalúen cuántas personas logran explorar un evento e interpretar una gráfica sin ayuda antes y después del taller.
+
+ El [framework de CMS en Python](https://github.com/castaned/ML-integration-CMSSW/tree/opendata_dev) procesa datos en Yuca. La interfaz en GitHub Pages permite explorar eventos, preparar entrenamientos y analizar resultados.
 
 ## Cómo conectar la página con el clúster
 
@@ -14,7 +38,7 @@ Cada estudiante desarrolla **tres módulos de una aplicación web en 16 semanas*
 
 **Ampliación opcional · Servidor en Yuca**
 
-[ACARUS](https://acarus.unison.mx/software/) ofrece JupyterLab mediante Open OnDemand. Durante la primera semana consulta si admite aplicaciones web propias, acceso autenticado y envío de trabajos desde la sesión. Si ACARUS habilita esa vía, conecta la interfaz a una API de FastAPI dentro de la sesión autorizada para enviar trabajos y consultar el progreso en vivo. Las tres entregas se pueden completar con la ruta base.
+[ACARUS](https://acarus.unison.mx/software/) ofrece JupyterLab mediante Open OnDemand. Durante el primer mes consulta si admite aplicaciones web propias, acceso autenticado y envío de trabajos desde la sesión. Si ACARUS habilita esa vía, conecta la interfaz a una API de FastAPI dentro de la sesión autorizada para enviar trabajos y consultar el progreso en vivo. Las tres entregas se pueden completar con la ruta base.
 
 ## 1. Explorador gráfico de eventos { #p1 }
 
@@ -51,9 +75,9 @@ Cada estudiante desarrolla **tres módulos de una aplicación web en 16 semanas*
 
 ## Seguimiento individual
 
-Cada semana añade una fila a la [bitácora en GitHub](https://github.com/castaned/practical-ml-hep/edit/main/docs/servicio-social.md). Conserva las entradas anteriores y revisa el avance con tu asesor cada dos semanas.
+Usa esta plantilla en tu registro individual. Anota las horas y la evidencia cada semana. Conserva las entradas anteriores y revisa el avance con tu asesor cada dos semanas.
 
-| Semana | Estudiante y proyecto | Función web probada | Evidencia en Yuca | Próximo paso |
+| Semana y horas | Módulo | Función web probada | Evidencia en Yuca | Próximo paso |
 | --- | --- | --- | --- | --- |
 | — | — | — | — | — |
 
