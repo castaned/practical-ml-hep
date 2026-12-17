@@ -1,6 +1,8 @@
 # Desarrollo de una plataforma web educativa para el análisis de datos científicos mediante inteligencia artificial y cómputo de alto rendimiento
 
-**Propuesta de servicio social para dos o tres estudiantes de la Licenciatura en Ciencias de la Computación.** El proyecto busca facilitar el acceso de estudiantes y docentes al análisis científico mediante una aplicación abierta, ejemplos pequeños que funcionen sin cuenta en Yuca y talleres prácticos.
+**Propuesta de servicio social para tres estudiantes de la Licenciatura en Ciencias de la Computación.** La plataforma está dirigida a estudiantes de licenciatura y posgrado que estudien física de partículas y tengan acceso autorizado al clúster Yuca, aunque no hayan participado en el taller original.
+
+[Descargar la propuesta formal (PDF)](assets/Propuesta-SSU-UNISON-Yuca.pdf) · [Copia en Google Drive (puede requerir acceso)](https://drive.google.com/file/d/1hrXxTzWgiRmitUfWRwTm7AFevt4Md3Ou/view?usp=drivesdk)
 
 La [Licenciatura en Ciencias de la Computación](https://cc.unison.mx/servicio-social/) indica 480 horas por persona en un periodo de seis meses a dos años. Esta propuesta está sujeta al registro y aprobación institucional.
 
@@ -22,7 +24,7 @@ Las semanas de los módulos se cuentan desde el inicio del desarrollo. Distribuy
 | B · Sistemas | Índice de eventos | Ejecución paralela en Slurm | Entrenamiento y registro de métricas |
 | C · Análisis y divulgación | Muestra didáctica | Reporte de calidad | Explicación interactiva de anomalías |
 
-Con dos participantes, A integra la muestra y la explicación de anomalías en las vistas y B genera el reporte de calidad. Ambos imparten el taller. Evalúen cuántas personas logran explorar un evento e interpretar una gráfica sin ayuda antes y después del taller.
+Ambos imparten el taller. Evalúen cuántas personas logran explorar un evento e interpretar una gráfica sin ayuda antes y después del taller.
 
  El [framework de CMS en Python](https://github.com/castaned/ML-integration-CMSSW/tree/opendata_dev) procesa datos en Yuca. La interfaz en GitHub Pages permite explorar eventos, preparar entrenamientos y analizar resultados.
 
