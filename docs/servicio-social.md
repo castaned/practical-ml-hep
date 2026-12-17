@@ -1,4 +1,4 @@
-# Servicio social · Aplicaciones web y cómputo paralelo en Yuca
+# Desarrollo de una plataforma web educativa para el análisis de datos científicos mediante inteligencia artificial y cómputo de alto rendimiento
 
 **Propuesta de servicio social para dos o tres estudiantes de la Licenciatura en Ciencias de la Computación.** El proyecto busca facilitar el acceso de estudiantes y docentes al análisis científico mediante una aplicación abierta, ejemplos pequeños que funcionen sin cuenta en Yuca y talleres prácticos.
 
